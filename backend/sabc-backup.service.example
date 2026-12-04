@@ -1,0 +1,11 @@
+[Unit]
+Description=St. Andrews Baptist Church website backup
+# Only run if the backup drive is actually there.
+ConditionPathIsDirectory=/media
+
+[Service]
+Type=oneshot
+ExecStart=/home/church/st-andrews-baptist-church-website-/backend/backup.sh
+# Runs as root so it can read config.json and credentials.json, which are
+# deliberately readable only by their owner.
+User=root

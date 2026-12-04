@@ -8,7 +8,12 @@ import urllib.error
 import re as _re
 from pathlib import Path as _Path
 
-ROOT = "/home/claude/site"
+# The project folder, worked out from where this file is. It used to be a
+# hardcoded absolute path, which meant the tests silently served the
+# original copy of the site even when run from a clone — so a change you
+# made in the clone was invisible and the tests passed when they should
+# not have. Derive it.
+ROOT = str(_Path(__file__).resolve().parent.parent)
 API = "http://127.0.0.1:5000"
 
 # Send the SAME Content-Security-Policy the live Caddy config sends, so
@@ -56,6 +61,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.startswith("/api/"):
+            return self._proxy("GET")
+        # Photos. On the Pi, Caddy serves these straight off the disk from
+        # backend/uploads/. Here they go to the backend, because the backend
+        # under test may be running out of a throwaway folder somewhere else
+        # — and the Flask route is the one staging uses anyway. Either way
+        # the page asking for /uploads/x.jpg has to get an image back; a
+        # harness that 404s them would hide exactly the bug that shipping
+        # without the Caddy block would have caused.
+        if self.path.startswith("/uploads/"):
             return self._proxy("GET")
         return super().do_GET()
 

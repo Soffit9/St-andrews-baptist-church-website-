@@ -5,7 +5,8 @@ import re
 import socketserver
 from pathlib import Path
 
-CADDY = Path("/home/claude/site/backend/Caddyfile.example").read_text()
+ROOT = Path(__file__).resolve().parent.parent
+CADDY = (ROOT / "backend" / "Caddyfile.example").read_text()
 m = re.search(r'Content-Security-Policy "([^"]+)"', CADDY)
 CSP = m.group(1)
 print("CSP under test:\n  " + CSP + "\n")
@@ -13,7 +14,7 @@ print("CSP under test:\n  " + CSP + "\n")
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory="/home/claude/site", **kw)
+        super().__init__(*a, directory=str(ROOT), **kw)
 
     def end_headers(self):
         self.send_header("Content-Security-Policy", CSP)

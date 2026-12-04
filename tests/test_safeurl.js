@@ -1,6 +1,12 @@
 // Unit tests for safeUrl(), pulled straight out of the real content.js
 const fs = require("fs");
-const src = fs.readFileSync("/home/claude/site/assets/content.js", "utf8");
+const path = require("path");
+// Worked out from where this file is, not hardcoded. An absolute path here
+// meant the test read the original copy of the site even when run from a
+// clone, so a change made in the clone was invisible and this passed when
+// it should have failed.
+const src = fs.readFileSync(
+  path.join(__dirname, "..", "assets", "content.js"), "utf8");
 
 const escSrc = src.slice(src.indexOf("function esc"));
 const escFn = escSrc.slice(0, escSrc.indexOf("\n}\n") + 3);
@@ -16,6 +22,19 @@ const cases = [
   ["data:image/jpeg;base64,/9j/4AAQ", "allow"],
   ["data:image/png;base64,iVBORw0KGgo=", "allow"],
   ["index.html", "allow"],
+  // Photos are files now, so a stored photo reaches safeUrl as a plain
+  // relative path rather than a data: URI. These have to keep working or
+  // every picture on the site disappears.
+  ["/uploads/4f3a9b2c1d0e5f6a7b8c9d0e1f2a3b4c.jpg", "allow"],
+  ["/uploads/4f3a9b2c1d0e5f6a7b8c9d0e1f2a3b4c.png", "allow"],
+  // A path that walks upwards is still just a path to the browser, and the
+  // server refuses it — but it must not become a live link to anything.
+  // (The server-side refusal is covered in test_photos.py and test_caddy.sh.)
+  ["/uploads/../backend/config.json", "allow"],
+  // ...whereas anything carrying a scheme stays blocked, however much it is
+  // dressed up to look like one of the paths above.
+  ["javascript:/uploads/x.jpg", "BLOCK"],
+  ["java\nscript:/uploads/x.jpg", "BLOCK"],
   ["javascript:alert(1)", "BLOCK"],
   ["JaVaScRiPt:alert(1)", "BLOCK"],
   ["java\nscript:alert(1)", "BLOCK"],

@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login | St. Andrews Baptist Church</title><link rel="stylesheet" href="../assets/style.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login | St. Andrews Baptist Church</title><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="stylesheet" href="../assets/style.css"></head>
 <body class="admin-page"><main class="login-wrap"><div class="login-card">
   <div class="logo-placeholder" data-image="logo">LOGO</div>
   <h1>St. Andrews Admin</h1>
   <p>Please login to continue.</p>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" style="margin-bottom:16px">🌙</button>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" style="margin-bottom:16px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
 
   <form id="login-step-1">
     <label>Password<input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password"></label>
@@ -14,10 +14,10 @@
   <div id="login-step-method" class="hidden-step">
     <p>How would you like to verify?</p>
     <div class="button-row" style="flex-direction:column;gap:10px">
-      <button type="button" class="button" id="method-email" style="width:100%">📧 Email me a code</button>
-      <button type="button" class="button button-light" id="method-totp" style="width:100%">🔐 I have an authenticator app</button>
+      <button type="button" class="button" id="method-email" style="width:100%"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Email me a code</button>
+      <button type="button" class="button button-light" id="method-totp" style="width:100%"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg> I have an authenticator app</button>
     </div>
-    <p class="small" style="margin-top:14px"><button type="button" id="back-to-password" class="text-btn">← use a different password</button></p>
+    <p class="small" style="margin-top:14px"><button type="button" id="back-to-password" class="text-btn"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg>use a different password</button></p>
   </div>
 
   <form id="login-step-email" class="hidden-step">
@@ -30,16 +30,20 @@
     <p>You haven't set up an authenticator app for this email yet.</p>
     <button type="button" class="button" id="setup-totp-now-btn">Set Up Authenticator App Now</button>
     <div id="login-totp-qr-area" style="margin-top:16px"></div>
-    <p class="small" style="margin-top:14px"><button type="button" id="back-from-totp-setup" class="text-btn">← use email instead</button></p>
+    <p class="small" style="margin-top:14px"><button type="button" id="back-from-totp-setup" class="text-btn"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg>use email instead</button></p>
     <p id="totp-setup-message" class="error"></p>
   </div>
 
   <form id="login-step-2" class="hidden-step">
     <div class="code-box" id="code-box"></div>
     <label>Code<input id="code-input" type="text" inputmode="numeric" maxlength="6" required placeholder="••••••"></label>
+    <label class="remember-check">
+      <input type="checkbox" id="remember-me">
+      <span>Keep me signed in on this device<br><small>Leave this unticked on a shared or church computer.</small></span>
+    </label>
     <button class="button" type="submit">Login</button>
     <p class="small" id="resend-wrap"><button type="button" id="resend-code" class="text-btn">Send a new code</button></p>
-    <p class="small"><button type="button" id="back-to-password-2" class="text-btn">← wrong password? start over</button></p>
+    <p class="small"><button type="button" id="back-to-password-2" class="text-btn"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6l-6 6 6 6"/></svg>wrong password? start over</button></p>
     <p id="login-message" class="error"></p>
   </form>
 

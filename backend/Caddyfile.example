@@ -36,6 +36,33 @@
         reverse_proxy 127.0.0.1:5000
     }
 
+    # ---- Photos ----
+    # Photos used to be stored as text inside the content files, which is why
+    # the gallery page was 27MB. They are now real files in backend/uploads/,
+    # and this block is what makes them reachable: without it they would fall
+    # through to the file server below, which looks in the project root, and
+    # then into the /backend/* deny above — every photo on the site a 404.
+    #
+    # Caddy serves them straight off the disk rather than through Flask. The
+    # backend is a single gunicorn worker with four threads; a gallery page
+    # is dozens of image requests at once, and that is a job for a web
+    # server, not for Python. The Flask route still exists and still works —
+    # it is what staging and local testing use, where there is no Caddy.
+    #
+    # Safe to cache forever because the filename IS a hash of the file's
+    # contents: change the photo and the name changes with it, so a browser
+    # can never show a stale one.
+    handle /uploads/* {
+        root * /home/church/st-andrews-baptist-church-website-/backend
+        header Cache-Control "public, max-age=31536000, immutable"
+        # Nothing in here is a document, and these files arrive from the
+        # admin page. If one ever did contain markup, this stops a browser
+        # treating it as a page to run.
+        header X-Content-Type-Options "nosniff"
+        header Content-Disposition "inline"
+        file_server
+    }
+
     # ---- Shared CSS/JS: let browsers keep a copy ----
     # These are now single shared files instead of being copied into every
     # page, so one download covers the whole site. A short max-age plus

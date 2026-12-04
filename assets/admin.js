@@ -52,20 +52,20 @@ function previewTemplate(pageKey, c) {
     case "about":
       return `${imgBox("church_photo", "CHURCH PHOTO")}
         <h2 style="margin-top:16px">Meet Our Pastor</h2>
-        <p data-preview="pastor_note">${esc(c.pastor_note)}</p>
+        <p data-preview="pastor_note" data-multiline="true">${esc(c.pastor_note)}</p>
         <h2>Our History</h2>
-        <p data-preview="history_note">${esc(c.history_note)}</p>
-        <p data-preview="history_note_more" style="white-space:pre-line">${esc(c.history_note_more)}</p>
+        <p data-preview="history_note" data-multiline="true">${esc(c.history_note)}</p>
+        <p data-preview="history_note_more" data-multiline="true" style="white-space:pre-line">${esc(c.history_note_more)}</p>
         <h2>Partner Ministries</h2>
-        <p><b>Canadian Baptists of Atlantic Canada</b><br><span data-preview="partner1_desc">${esc(c.partner1_desc)}</span></p>
-        <p><b>Canadian Baptist Ministries</b><br><span data-preview="partner2_desc">${esc(c.partner2_desc)}</span></p>
-        <p><b>Crandall University</b><br><span data-preview="partner3_desc">${esc(c.partner3_desc)}</span></p>
-        <p><b>Acadia Divinity College</b><br><span data-preview="partner4_desc">${esc(c.partner4_desc)}</span></p>
+        <p><b>Canadian Baptists of Atlantic Canada</b><br><span data-preview="partner1_desc" data-multiline="true">${esc(c.partner1_desc)}</span></p>
+        <p><b>Canadian Baptist Ministries</b><br><span data-preview="partner2_desc" data-multiline="true">${esc(c.partner2_desc)}</span></p>
+        <p><b>Crandall University</b><br><span data-preview="partner3_desc" data-multiline="true">${esc(c.partner3_desc)}</span></p>
+        <p><b>Acadia Divinity College</b><br><span data-preview="partner4_desc" data-multiline="true">${esc(c.partner4_desc)}</span></p>
         <h2>What We Believe</h2>
-        <p data-preview="what_we_believe">${esc(c.what_we_believe)}</p>
-        <h2>Leadership</h2><p data-preview="leadership_note">${esc(c.leadership_note)}</p>
-        <h2>Open Communion</h2><p data-preview="communion_note">${esc(c.communion_note)}</p>
-        <h2>Sunday School</h2><p data-preview="sunday_school_note">${esc(c.sunday_school_note)}</p>`;
+        <p data-preview="what_we_believe" data-multiline="true">${esc(c.what_we_believe)}</p>
+        <h2>Leadership</h2><p data-preview="leadership_note" data-multiline="true">${esc(c.leadership_note)}</p>
+        <h2>Open Communion</h2><p data-preview="communion_note" data-multiline="true">${esc(c.communion_note)}</p>
+        <h2>Sunday School</h2><p data-preview="sunday_school_note" data-multiline="true">${esc(c.sunday_school_note)}</p>`;
     case "sermons":
       return `<div class="video-placeholder featured" style="min-height:160px">▶</div>
         <div class="sermon-meta" style="margin-top:10px">
@@ -74,17 +74,17 @@ function previewTemplate(pageKey, c) {
         </div>
         <p class="field-hint">${c.youtube_id ? "A video is set — it'll replace the ▶ box above on the real page." : "No video set yet."}</p>`;
     case "events":
-      return `<h1>Upcoming Events</h1><p data-preview="events_note">${esc(c.events_note)}</p>`;
+      return `<h1>Upcoming Events</h1><p data-preview="events_note" data-multiline="true">${esc(c.events_note)}</p>`;
     case "prayer":
-      return `<h1>Prayer Request</h1><p data-preview="prayer_intro">${esc(c.prayer_intro)}</p>`;
+      return `<h1>Prayer Request</h1><p data-preview="prayer_intro" data-multiline="true">${esc(c.prayer_intro)}</p>`;
     case "contact":
       return `<h2>Contact Us</h2>
-        <p>📍 <span data-preview="address">${esc(c.address)}</span></p>
-        <p>☎ <span data-preview="phone">${esc(c.phone)}</span></p>
-        <p>✉ <span data-preview="email">${esc(c.email)}</span></p>`;
+        <p class="with-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-preview="address">${esc(c.address)}</span></p>
+        <p class="with-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg><span data-preview="phone">${esc(c.phone)}</span></p>
+        <p class="with-ico"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-preview="email">${esc(c.email)}</span></p>`;
     case "giving":
-      return `<h2>E-Transfer</h2><p data-preview="etransfer_note">${esc(c.etransfer_note)}</p>
-        <h2 style="margin-top:16px">Tax Receipts</h2><p data-preview="tax_note">${esc(c.tax_note)}</p>`;
+      return `<h2>E-Transfer</h2><p data-preview="etransfer_note" data-multiline="true">${esc(c.etransfer_note)}</p>
+        <h2 style="margin-top:16px">Tax Receipts</h2><p data-preview="tax_note" data-multiline="true">${esc(c.tax_note)}</p>`;
     default:
       return "<p>No preview available.</p>";
   }
@@ -95,7 +95,7 @@ document.addEventListener("sabc:session-ready", () => {
   if (window.location.protocol === "file:") {
     const banner = document.createElement("div");
     banner.className = "file-warning";
-    banner.innerHTML = "⚠ You're opening this page directly as a file. Some browsers won't reliably save admin changes this way (photos, calendar entries, the log) — see README.md, \"Running this properly,\" for the easiest fix.";
+    banner.innerHTML = "You're opening this page directly as a file. Some browsers won't reliably save admin changes this way (photos, calendar entries, the log) — see README.md, \"Running this properly,\" for the easiest fix.";
     document.body.prepend(banner);
   }
 
@@ -284,7 +284,14 @@ document.addEventListener("sabc:session-ready", () => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "same-origin",
-          body: JSON.stringify({ email, code: entered })
+          body: JSON.stringify({
+            email,
+            code: entered,
+            // Unticked by default: the session then lives only until the
+            // browser is fully closed, which is what you want on the
+            // shared church computer.
+            remember: !!(document.querySelector("#remember-me") || {}).checked
+          })
         });
         const data = await res.json();
         if (!res.ok || !data.ok) {
@@ -378,9 +385,13 @@ document.addEventListener("sabc:session-ready", () => {
     // (those two tiles are simply left with no data-min-access at all).
     const RANK = { "View Only": 0, "Can Edit": 1, "Full Admin": 2 };
     const myRank = RANK[(me && me.access) || "Full Admin"] ?? 2;
-    document.querySelectorAll(".quick-grid button[data-min-access]").forEach(btn => {
-      const required = RANK[btn.dataset.minAccess] ?? 0;
-      if (myRank < required) btn.style.display = "none";
+    // Not just the tiles: anything on an admin page can carry
+    // data-min-access and be hidden the same way (the assistant panel
+    // does). The server still enforces every level on its own — this
+    // only keeps people from being shown controls they can't use.
+    document.querySelectorAll("[data-min-access]").forEach(el => {
+      const required = RANK[el.dataset.minAccess] ?? 0;
+      if (myRank < required) el.style.display = "none";
     });
   }
   const logoutBtn = document.querySelector("#logout");
@@ -584,7 +595,7 @@ document.addEventListener("sabc:session-ready", () => {
   if (updated) {
     const toast = document.querySelector("#updated-toast");
     if (toast) {
-      toast.textContent = "✓ " + updated + " updated — the live pages now reflect your change.";
+      toast.textContent = updated + " updated — the live pages now reflect your change.";
       toast.classList.add("show");
     }
   }
@@ -613,3 +624,151 @@ document.addEventListener("sabc:session-ready", async () => {
     box.hidden = false;
   } catch {}
 });
+
+/* ========================= THE ASSISTANT (admin side) =========================
+   Lives here rather than in features.js because the dashboard deliberately
+   doesn't load that file — it's 113KB and the dashboard needs almost none
+   of it. This panel is a few KB instead.
+
+   Type what you want changed; it comes back with a before-and-after and
+   waits. Nothing is written until someone reads the diff and clicks Apply.
+
+   The apply step goes through the ordinary /api/store route, which is where
+   the access-level check lives. So the assistant has no powers of its own:
+   if the server refuses, the refusal is shown rather than swallowed. A save
+   that silently does nothing is worse than an error. */
+function initAssistant() {
+  const panel = document.querySelector("#assist-panel");
+  if (!panel) return;
+
+  const input = document.querySelector("#assist-input");
+  const go = document.querySelector("#assist-go");
+  const statusEl = document.querySelector("#assist-status");
+  const out = document.querySelector("#assist-proposal");
+
+  // features.js has loadJSON for this; the dashboard doesn't load it.
+  const fromStore = (key, fallback) => {
+    const v = window.__serverStore ? window.__serverStore[key] : undefined;
+    if (v && typeof v === "object" && !Array.isArray(v) && "error" in v) return fallback;
+    return v ?? fallback;
+  };
+
+  // Only show the panel if the Pi has an API key configured.
+  fetch("/api/ai/status", { credentials: "same-origin" })
+    .then(r => r.json())
+    .then(s => { if (s && s.enabled) panel.hidden = false; })
+    .catch(() => {});
+
+  function say(msg) { statusEl.textContent = msg || ""; }
+
+  async function applyStore(key, value) {
+    const res = await fetch(`/api/store/${key}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(value)
+    });
+    let data = {};
+    try { data = await res.json(); } catch { /* non-JSON error page */ }
+    if (!res.ok || data.ok === false) {
+      return { ok: false, error: data.error || `The server refused the change (${res.status}).` };
+    }
+    window.__serverStore[key] = value;
+    return { ok: true };
+  }
+
+  function renderProposal(plan) {
+    if (plan.kind === "none") {
+      out.innerHTML = `<div class="assist-proposal"><h4>No change made</h4>
+        <p class="assist-explain">${esc(plan.explain)}</p></div>`;
+      return;
+    }
+    const diff = (plan.changes || []).map(c => `
+      <div class="assist-diff-item">
+        <div class="assist-diff-field">${esc(c.field)}</div>
+        <div class="assist-before">${esc(c.old)}</div>
+        <div class="assist-after">${esc(c.new)}</div>
+      </div>`).join("");
+    out.innerHTML = `
+      <div class="assist-proposal">
+        <h4>Suggested change</h4>
+        <p class="assist-explain">${esc(plan.explain)}</p>
+        <div class="assist-diff">${diff}</div>
+        <div class="assist-actions">
+          <button class="button" id="assist-apply" type="button">Apply this change</button>
+          <button class="button button-light" id="assist-discard" type="button">Discard</button>
+          <span class="assist-status" id="assist-apply-status"></span>
+        </div>
+      </div>`;
+
+    const applyStatus = out.querySelector("#assist-apply-status");
+    out.querySelector("#assist-discard").addEventListener("click", () => {
+      out.innerHTML = "";
+      say("Discarded — nothing was changed.");
+    });
+
+    out.querySelector("#assist-apply").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true;
+      applyStatus.textContent = "Saving…";
+      const a = plan.apply || {};
+      let result;
+
+      if (a.op === "merge_page_fields") {
+        const all = fromStore("sabc_content", {});
+        const merged = { ...all, [a.page]: { ...(all[a.page] || {}), ...a.fields } };
+        result = await applyStore("sabc_content", merged);
+        if (result.ok && typeof cmsLogChange === "function") {
+          cmsLogChange("Assistant · " + a.page, plan.changes);
+        }
+      } else if (a.op === "add_event") {
+        const events = fromStore("sabc_events", {});
+        const day = (events[a.date] || []).slice();
+        day.push(a.event);
+        result = await applyStore("sabc_events", { ...events, [a.date]: day });
+        if (result.ok && typeof cmsLogChange === "function") {
+          cmsLogChange("Assistant · Events", plan.changes);
+        }
+      } else {
+        result = { ok: false, error: "I don't know how to apply that." };
+      }
+
+      if (result.ok) {
+        out.innerHTML = `<div class="assist-proposal"><h4>Applied</h4>
+          <p class="assist-explain">The change is live, and it's in the Change
+          Log if you want to undo it.</p></div>`;
+        input.value = "";
+        say("");
+      } else {
+        btn.disabled = false;
+        applyStatus.textContent = result.error;
+      }
+    });
+  }
+
+  go.addEventListener("click", async () => {
+    const asked = input.value.trim();
+    if (!asked) { input.focus(); return; }
+    go.disabled = true;
+    out.innerHTML = "";
+    say("Working it out…");
+    try {
+      const res = await fetch("/api/ai/propose", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ request: asked })
+      });
+      const data = await res.json();
+      if (data.ok) { say(""); renderProposal(data); }
+      else if (data.off) { panel.hidden = true; }
+      else { say(data.error || "Something went wrong — nothing was changed."); }
+    } catch {
+      say("Couldn't reach the server — nothing was changed.");
+    } finally {
+      go.disabled = false;
+    }
+  });
+}
+
+document.addEventListener("sabc:session-ready", initAssistant);

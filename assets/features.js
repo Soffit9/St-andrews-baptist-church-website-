@@ -171,7 +171,7 @@ function initCalendar() {
             <option value="yes" ${cur.status === "yes" ? "selected" : ""}>Yes, confirmed</option>
             <option value="no" ${cur.status === "no" ? "selected" : ""}>No / can't make it</option>
           </select>
-          <button type="button" data-remove-day-role="${esc(role)}" title="Remove this role from this day" style="background:none;border:0;color:#a62929;font-weight:800;cursor:pointer">✕</button>
+          <button type="button" data-remove-day-role="${esc(role)}" title="Remove this role from this day" style="background:none;border:0;color:#a62929;font-weight:800;cursor:pointer" aria-label="Remove">&times;</button>
         </div>`;
     });
     html += `<datalist id="roster-datalist"></datalist>`;
@@ -221,7 +221,7 @@ function initCalendar() {
       cmsLogRawChange("Church Calendar — " + niceDate, "sabc_schedule", selected, before, newEntry);
       renderGrid();
       const toast = document.querySelector("#cal-toast");
-      if (toast) { toast.textContent = "✓ Saved for " + niceDate; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2500); }
+      if (toast) { toast.textContent = "Saved for " + niceDate; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2500); }
     });
   }
 
@@ -281,7 +281,7 @@ function initEventsAdmin() {
             <label style="margin-top:8px">Description</label>
             <input type="text" data-ev="description" value="${esc(ev.description)}" placeholder="Short description">
             <label style="margin-top:8px">Poster / Flyer <span style="font-weight:400;color:var(--muted)">(optional — image or PDF)</span></label>
-            ${ev.file ? `<p class="field-hint">📎 ${esc(ev.fileName) || "Attached file"} — <button type="button" class="text-btn" data-remove-file="${ev.id}">remove</button></p>` : `<input type="file" accept="image/*,application/pdf" data-event-file="${ev.id}">`}
+            ${ev.file ? `<p class="field-hint">${esc(ev.fileName) || "Attached file"} — <button type="button" class="text-btn" data-remove-file="${ev.id}">remove</button></p>` : `<input type="file" accept="image/*,application/pdf" data-event-file="${ev.id}">`}
           </div>
           <button type="button" class="text-btn" data-remove-event="${ev.id}" style="color:#a62929;align-self:start">Remove</button>
         </div>`;
@@ -344,7 +344,7 @@ function initEventsAdmin() {
       cmsLogRawChange("Events — " + niceDate, "sabc_events", selected, before, updated);
       renderGrid();
       const toast = document.querySelector("#events-toast");
-      if (toast) { toast.textContent = "✓ Saved for " + niceDate; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2500); }
+      if (toast) { toast.textContent = "Saved for " + niceDate; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2500); }
     });
   }
 
@@ -387,7 +387,7 @@ function renderUpcomingEvents(targetSelector, max) {
       lastMonth = month;
     }
     const badge = `${d.toLocaleDateString(undefined, { month: "short" }).toUpperCase()}<br><b>${d.getDate()}</b>`;
-    const posterLink = ev.file ? `<a class="text-link" href="${safeUrl(ev.file)}" download="${esc(ev.fileName || "event-flyer")}">📎 View/Download Flyer</a>` : "";
+    const posterLink = ev.file ? `<a class="text-link" href="${safeUrl(ev.file)}" download="${esc(ev.fileName || "event-flyer")}"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg> View/Download Flyer</a>` : "";
     if (el.dataset.grouped === "true") {
       html += `<article class="event-row"><span class="date-badge">${badge}</span><div><h3>${esc(ev.title) || "Untitled Event"}</h3><p>${ev.time ? `<strong>${esc(ev.time)}</strong> · ` : ""}${esc(ev.description)}</p>${posterLink}</div></article>`;
     } else {
@@ -418,7 +418,7 @@ function initWhoswhoAdmin() {
           <div class="person-row-details">
             <p class="person-role">${esc(p.role)}</p>
             <p class="field-hint" style="margin:2px 0 8px">${esc(group)}</p>
-            <p class="person-contact">${p.phone ? "☎ " + esc(p.phone) : ""}${p.phone && p.email ? "<br>" : ""}${p.email ? "✉ " + esc(p.email) : ""}</p>
+            <p class="person-contact">${p.phone ? '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>' + esc(p.phone) : ""}${p.phone && p.email ? "<br>" : ""}${p.email ? '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>' + esc(p.email) : ""}</p>
           </div>
         </div>
       </div>`;
@@ -547,7 +547,7 @@ function initWhoswhoAdmin() {
       saveJSON("sabc_whoswho", people);
       cmsLogRawChange("Who's Who", "sabc_whoswho", null, before, people);
       const toast = document.querySelector("#whoswho-toast");
-      toast.textContent = "✓ Who's Who updated — the live page now reflects this.";
+      toast.textContent = "Who's Who updated — the live page now reflects this.";
       toast.classList.add("show");
     });
   }
@@ -599,7 +599,7 @@ function initWhoswhoPublic() {
             <div class="person-row-details">
               <p class="person-role">${esc(p.role)}</p>
               <p class="field-hint" style="margin:2px 0 8px">${esc(group)}</p>
-              <p class="person-contact">${p.phone ? "☎ " + esc(p.phone) : ""}${p.phone && p.email ? "<br>" : ""}${p.email ? "✉ " + esc(p.email) : ""}</p>
+              <p class="person-contact">${p.phone ? '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>' + esc(p.phone) : ""}${p.phone && p.email ? "<br>" : ""}${p.email ? '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>' + esc(p.email) : ""}</p>
             </div>
           </div>
         </div>`;
@@ -660,13 +660,16 @@ function initWhoswhoPublic() {
 function initAdmins() {
   requireLogin();
   const root = document.querySelector("#admins-root");
-  const PERMANENT_EMAIL = "danteeugenemclaughlin@gmail.com";
 
   async function render() {
     let users = await cmsGetAdminUsers();
     let html = `<div class="manage-list">`;
     users.forEach(u => {
-      const isPermanent = (u.email || "").toLowerCase() === PERMANENT_EMAIL;
+      // Which account is the permanent one is decided on the Pi and sent
+      // as a flag. This file used to hold the address itself to work it
+      // out — and this file is served to every visitor, so that published
+      // a working admin login to anyone who opened it.
+      const isPermanent = !!u.isPermanent;
       html += `
         <div class="manage-row" data-id="${u.id}" style="grid-template-columns:1fr 1fr 1fr auto">
           <input type="text" data-field="name" placeholder="Name" value="${esc(u.name)}" ${isPermanent ? "readonly" : ""}>
@@ -680,8 +683,8 @@ function initAdmins() {
         </div>
         <div class="admin-pw-row">
           <span class="field-hint">${u.hasOwnPassword
-            ? "🔒 Has their own password" + (u.hasTotp ? " · 📱 authenticator app set up" : "")
-            : "Still using the shared church password" + (u.hasTotp ? " · 📱 authenticator app set up" : "")}</span>
+            ? "Has their own password" + (u.hasTotp ? " · authenticator app set up" : "")
+            : "Still using the shared church password" + (u.hasTotp ? " · authenticator app set up" : "")}</span>
           ${u.hasOwnPassword ? `<button type="button" class="text-btn" data-reset-pw="${esc(u.email)}">Reset their password</button>` : ""}
         </div>`;
     });
@@ -689,7 +692,7 @@ function initAdmins() {
       <button class="button button-light" id="add-admin" type="button">+ Add Admin</button>
       <div class="edit-actions"><span></span><button class="button" id="save-admins" type="button">Apply Changes</button></div>
       <p class="field-hint" style="margin-top:16px">Everyone logs in with their own password once they set one (Settings &rarr; Your Own Password). Until then the shared church password works for them. If someone forgets theirs, use <b>Reset their password</b> &mdash; that drops them back to the shared one so they can get in and pick a new one. Nobody, including you, can read anyone's password.</p>
-      <p class="field-hint" style="margin-top:16px">This list is now real — it's stored on the server and actually controls login access and permissions, not just a plan for later. One account (danteeugenemclaughlin@gmail.com) always stays Full Admin no matter what, as a safety net.</p>
+      <p class="field-hint" style="margin-top:16px">This list is real — it's stored on the server and actually controls who can log in and what they can do. One account always stays Full Admin no matter what, as a safety net; it's the greyed-out row above, and it's set on the Pi rather than here.</p>
       <p id="admins-toast" class="toast"></p>`;
     root.innerHTML = html;
     cmsApplyViewOnlyLock(root);
@@ -705,7 +708,7 @@ function initAdmins() {
         const data = await res.json();
         if (!data.ok) { alert(data.error || "Couldn't reset that password."); return; }
         const toast = document.querySelector("#admins-toast");
-        toast.textContent = "✓ Password reset — " + who + " can log in with the shared church password now.";
+        toast.textContent = "Password reset — " + who + " can log in with the shared church password now.";
         toast.classList.add("show");
         render();
       } catch { alert("Couldn't reach the server."); }
@@ -738,10 +741,10 @@ function initAdmins() {
       if (result.ok) cmsLogRawChange("Admin Users", "sabc_admin_users", null, before, updated);
       const toast = document.querySelector("#admins-toast");
       if (result.ok) {
-        toast.textContent = "✓ Admin list updated on the server.";
+        toast.textContent = "Admin list updated on the server.";
         toast.classList.add("show");
       } else {
-        toast.textContent = "✗ " + (result.error || "Couldn't save — check you're a Full Admin.");
+        toast.textContent = "" + (result.error || "Couldn't save — check you're a Full Admin.");
         toast.classList.add("show");
       }
     });
@@ -781,7 +784,7 @@ function renderRawSnapshot(revertKey, snapshot) {
   if (revertKey === "sabc_schedule" && typeof snapshot === "object") {
     const roles = Object.keys(snapshot);
     if (!roles.length) return "<p class='field-hint'>No roles set for this day.</p>";
-    return "<ul>" + roles.map(r => `<li><b>${esc(r)}</b>: ${esc(snapshot[r].name) || "(nobody yet)"} — ${snapshot[r].status === "yes" ? "✓ confirmed" : snapshot[r].status === "no" ? "✗ can't make it" : "(unconfirmed)"}</li>`).join("") + "</ul>";
+    return "<ul>" + roles.map(r => `<li><b>${esc(r)}</b>: ${esc(snapshot[r].name) || "(nobody yet)"} — ${snapshot[r].status === "yes" ? "confirmed" : snapshot[r].status === "no" ? "can't make it" : "(unconfirmed)"}</li>`).join("") + "</ul>";
   }
   if (revertKey === "sabc_events" && Array.isArray(snapshot)) {
     if (!snapshot.length) return "<p class='field-hint'>No events that day.</p>";
@@ -821,7 +824,7 @@ function initLog() {
         ${entry.by ? `<p class="field-hint" style="margin:2px 0 6px">by <b>${esc(entry.by.name) || esc(entry.by.email)}</b> (${esc(entry.by.access)})</p>` : ""}
         ${entry.changes.map(c => isRaw ? "" : `<p class="log-change"><b>${esc(c.field)}</b>: "${esc(c.old)}" → "${esc(c.new)}"</p>`).join("")}
         <div class="log-actions">
-          <button type="button" class="text-btn" data-toggle-preview="${idx}" data-allow-view-only>👁 Preview before/after</button>
+          <button type="button" class="text-btn" data-toggle-preview="${idx}" data-allow-view-only>Preview before/after</button>
           ${canRevert ? `<button type="button" class="text-btn" data-revert="${idx}" style="color:#a62929">↩ Revert to before</button>` : ""}
         </div>
         <div class="log-preview" id="preview-${idx}" style="display:none"></div>
@@ -850,10 +853,10 @@ function initLog() {
           <div><h4>After</h4><div class="preview-frame">${afterHtml}</div></div>
         </div>`;
         box.style.display = "block";
-        btn.textContent = "🙈 Hide preview";
+        btn.textContent = "Hide preview";
       } else {
         box.style.display = "none";
-        btn.textContent = "👁 Preview before/after";
+        btn.textContent = "Preview before/after";
       }
     }));
 
@@ -986,8 +989,8 @@ function initSermonArchiveAdmin() {
         }
         msg.className = "success";
         msg.textContent = makeLatest
-          ? "✓ Posted. It's in the archive and showing as the latest sermon on the homepage."
-          : "✓ Added to the archive.";
+          ? "Posted. It's in the archive and showing as the latest sermon on the homepage."
+          : "Added to the archive.";
         ["#new-sermon-title", "#new-sermon-speaker", "#new-sermon-passage", "#new-sermon-youtube"]
           .forEach(sel => { const el = document.querySelector(sel); if (el) el.value = ""; });
         render();
@@ -1019,7 +1022,7 @@ function initSermonArchiveAdmin() {
       saveJSON("sabc_sermon_archive", updated);
       cmsLogRawChange("Sermon Archive", "sabc_sermon_archive", null, before, updated);
       const toast = document.querySelector("#sermon-toast");
-      toast.textContent = "✓ Sermon archive updated.";
+      toast.textContent = "Sermon archive updated.";
       toast.classList.add("show");
     });
   }
@@ -1131,7 +1134,7 @@ function initHeroPhotosAdmin() {
         cmsLogRawChange("Homepage Photos", "sabc_hero_photos", null, photos.slice(0, -1), photos);
         render();
         const toast = document.querySelector("#hero-photos-toast");
-        if (toast) { toast.textContent = "✓ Photo added."; toast.classList.add("show"); }
+        if (toast) { toast.textContent = "Photo added."; toast.classList.add("show"); }
       }).catch(err => alert("Couldn't process that photo: " + err.message));
     });
 
@@ -1180,7 +1183,7 @@ function initGalleryAdmin() {
       <p id="gallery-toast" class="toast"></p>
       <div id="gallery-lightbox" class="modal-overlay">
         <div style="max-width:90vw;max-height:85vh;position:relative">
-          <button type="button" id="gallery-lightbox-close" class="button button-light" data-allow-view-only style="position:absolute;top:-44px;right:0">✕ Close</button>
+          <button type="button" id="gallery-lightbox-close" class="button button-light" data-allow-view-only style="position:absolute;top:-44px;right:0">Close</button>
           <img loading="lazy" decoding="async" id="gallery-lightbox-img" src="" style="max-width:90vw;max-height:85vh;border-radius:10px;display:block">
         </div>
       </div>`;
@@ -1225,7 +1228,7 @@ function initGalleryAdmin() {
       });
       saveJSON("sabc_gallery", photos);
       const toast = document.querySelector("#gallery-toast");
-      toast.textContent = "✓ Labels saved.";
+      toast.textContent = "Labels saved.";
       toast.classList.add("show");
     });
   }
@@ -1261,7 +1264,7 @@ function renderGalleryPublic() {
       </div>`).join("") + `</div>
       <div id="gallery-lightbox" class="modal-overlay">
         <div style="max-width:90vw;max-height:85vh;position:relative">
-          <button type="button" id="gallery-lightbox-close" class="button button-light" data-allow-view-only style="position:absolute;top:-44px;right:0">✕ Close</button>
+          <button type="button" id="gallery-lightbox-close" class="button button-light" data-allow-view-only style="position:absolute;top:-44px;right:0">Close</button>
           <img loading="lazy" decoding="async" id="gallery-lightbox-img" src="" style="max-width:90vw;max-height:85vh;border-radius:10px;display:block">
         </div>
       </div>`;
@@ -1482,7 +1485,7 @@ function initSettingsAdmin() {
         });
         const data = await res.json();
         msg.className = data.ok ? "success" : "error";
-        msg.textContent = data.ok ? "✓ Saved. This is your password now — use it next time you log in." : (data.error || "Something went wrong.");
+        msg.textContent = data.ok ? "Saved. This is your password now — use it next time you log in." : (data.error || "Something went wrong.");
         if (data.ok) setTimeout(render, 1200);
       } catch {
         msg.className = "error";
@@ -1504,7 +1507,7 @@ function initSettingsAdmin() {
           });
           const data = await res.json();
           msg.className = data.ok ? "success" : "error";
-          msg.textContent = data.ok ? "✓ Password updated." : (data.error || "Something went wrong.");
+          msg.textContent = data.ok ? "Password updated." : (data.error || "Something went wrong.");
           if (data.ok) { document.querySelector("#new-password").value = ""; document.querySelector("#new-password-confirm").value = ""; }
         } catch {
           msg.className = "error";
@@ -1613,7 +1616,7 @@ function initVideosAdmin() {
       saveJSON("sabc_videos", updated);
       cmsLogRawChange("Videos", "sabc_videos", null, before, updated);
       const toast = document.querySelector("#videos-toast");
-      toast.textContent = "✓ Videos updated.";
+      toast.textContent = "Videos updated.";
       toast.classList.add("show");
     });
   }
@@ -1736,12 +1739,12 @@ function initNewsletterAdmin() {
         <div class="role-panel" style="margin-top:16px">
           <h3>Message from the Pastor</h3>
           <div class="role-row" style="grid-template-columns:1fr 1fr">
-            <input type="text" data-mf="name" value="${esc(msg.name)}" placeholder="Name (e.g. Rev. Ladd Dunfield)">
+            <input type="text" data-mf="name" value="${esc(msg.name)}" placeholder="Name (e.g. Rev. Jane Smith)">
             <input type="text" data-mf="role" value="${esc(msg.role)}" placeholder="Title (e.g. Pastor, St. Andrews Baptist Church)">
           </div>
           <label style="display:block;margin-top:10px">Message <span class="field-hint">(leave a blank line between paragraphs)</span></label>
           <textarea data-mf="body" rows="8" style="width:100%">${esc(msg.body)}</textarea>
-          <input type="text" data-mf="signoff" value="${esc(msg.signoff)}" placeholder="Sign-off (e.g. With blessings, Rev. Ladd Dunfield)" style="width:100%;margin-top:10px">
+          <input type="text" data-mf="signoff" value="${esc(msg.signoff)}" placeholder="Sign-off (e.g. With blessings, Rev. Jane Smith)" style="width:100%;margin-top:10px">
         </div>
 
         <h3 style="margin-top:18px">Articles</h3>
@@ -1780,7 +1783,7 @@ function initNewsletterAdmin() {
         date: isoDate(today),
         date_label: today.toLocaleDateString(undefined, { month: "long", year: "numeric" }),
         intro: "", cover: null, published: false,
-        message: { name: "Rev. Ladd Dunfield", role: "Pastor, St. Andrews Baptist Church", body: "", signoff: "With blessings," },
+        message: { name: "", role: "Pastor, St. Andrews Baptist Church", body: "", signoff: "With blessings," },
         articles: []
       });
       save(issues); render();
@@ -1810,7 +1813,7 @@ function initNewsletterAdmin() {
       await save(issues);
       cmsLogRawChange("Newsletter — " + (iss.title || "Untitled"), "sabc_newsletters", null, before, issues);
       const toast = document.querySelector(`#toast-${id}`);
-      if (toast) { toast.textContent = "✓ Saved."; toast.classList.add("show"); }
+      if (toast) { toast.textContent = "Saved."; toast.classList.add("show"); }
     }));
 
     root.querySelectorAll("[data-remove-issue]").forEach(btn => btn.addEventListener("click", () => {
@@ -1924,7 +1927,7 @@ function renderMinistriesPublic() {
         </div>
         <div id="ministry-lightbox" class="modal-overlay">
           <div style="max-width:90vw;max-height:85vh;position:relative">
-            <button type="button" id="ministry-lightbox-close" class="button button-light" style="position:absolute;top:-44px;right:0">✕ Close</button>
+            <button type="button" id="ministry-lightbox-close" class="button button-light" style="position:absolute;top:-44px;right:0">Close</button>
             <img loading="lazy" decoding="async" id="ministry-lightbox-img" src="" style="max-width:90vw;max-height:85vh;border-radius:10px;display:block">
           </div>
         </div>` : ""}`;
@@ -2028,7 +2031,7 @@ function initMinistriesAdmin() {
       await saveJSON("sabc_ministries", items);
       cmsLogRawChange("Ministry — " + (m.name || "Untitled"), "sabc_ministries", null, before, items);
       const t = document.querySelector(`#mtoast-${id}`);
-      if (t) { t.textContent = "✓ Saved."; t.classList.add("show"); }
+      if (t) { t.textContent = "Saved."; t.classList.add("show"); }
       render();
     }));
 

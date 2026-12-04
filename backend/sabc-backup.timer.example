@@ -1,0 +1,13 @@
+[Unit]
+Description=Run the church website backup nightly
+
+[Timer]
+# 2:20am — late enough that nobody is editing, and an odd minute so it
+# isn't competing with every other cron job on the hour.
+OnCalendar=*-*-* 02:20:00
+# If the Pi was off at 2:20 (power cut, unplugged), run it once it's back
+# instead of silently skipping the night.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

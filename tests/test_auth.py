@@ -147,7 +147,7 @@ st, r = sy.post("/api/auth/password", {"email": "viewer@test.ca",
 check("someone else on the same connection is NOT locked out", st == 200, (st, r))
 
 print("\n=== 8. A Full Admin can rescue someone who forgot their password ===")
-s_dante, (st, r) = login("danteeugenemclaughlin@gmail.com", "SharedChurch1")
+s_dante, (st, r) = login("owner@test.invalid", "SharedChurch1")
 check("Full Admin logs in", st == 200 and r.get("ok"), (st, r))
 
 st, r = s_worship.post("/api/admins/clear-password", {"email": "ladd@thebeggardanced.com"})

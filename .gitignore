@@ -1,0 +1,39 @@
+# Real secrets — these never leave the Pi.
+backend/config.json
+backend/__pycache__/
+backend/*.pyc
+backend/venv/
+
+# Real people's private data.
+backend/prayer_requests.json
+
+# Live site content — changes constantly at runtime, not source code.
+backend/data/
+
+# Visitor counts — runtime data, lives only on the Pi.
+backend/visits.json
+
+# Each person's password + authenticator secret. Never tracked in git,
+# so a routine `git pull` can never wipe them.
+backend/credentials.json
+
+# The live admin roster. Gitignored so an update can never overwrite or
+# delete who has access, and so nobody's addresses end up published in the
+# repository. backend/admins.json is only a template for a fresh install.
+backend/admins.local.json
+
+# Account details. Names who controls the domain, DNS and tunnel —
+# that stays on the Pi, not in a public repository.
+ACCOUNTS.local.md
+
+# Photos uploaded through the admin. They live on the Pi and go into the
+# nightly backup; git has no business carrying the congregation's photos.
+backend/uploads/
+
+# Written by tests/package.sh to notice if you package the same version
+# twice without bumping it. Local bookkeeping, not source.
+.last-packaged-version
+
+# Written by tests/run-all.sh so tests/package.sh can refuse to build from
+# a tree whose tests were failing. Local bookkeeping, not source.
+.last-test-run

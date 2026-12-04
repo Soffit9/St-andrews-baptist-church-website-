@@ -16,7 +16,8 @@ from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8112"
 LOG = sys.argv[1] if len(sys.argv) > 1 else "/tmp/f.log"
-EMAIL = "danteeugenemclaughlin@gmail.com"
+# Whoever you seeded into backend/admins.local.json as Full Admin.
+EMAIL = "owner@test.invalid"
 PASSWORD = "SharedChurch1"
 
 PAGES = [

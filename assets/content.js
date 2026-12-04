@@ -41,8 +41,11 @@ function safeUrl(value) {
     .trim();
   if (!s) return "";
   if (/^https?:\/\//i.test(s)) return esc(s);
-  // Uploaded photos are stored inline as base64. SVG is deliberately left
-  // out — it can carry script when opened directly.
+  // Photos are files now (a plain /uploads/... path, allowed by the
+  // relative-path case at the end). This stays for photos uploaded before
+  // that change which are still stored inline as base64. SVG is
+  // deliberately left out of both — it can carry script when opened
+  // directly.
   if (/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(s)) return esc(s);
   // Anything else carrying a scheme (javascript:, vbscript:, file: ...) is
   // refused outright, becoming a dead link instead of a live one.
@@ -123,7 +126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     input.style.paddingRight = "38px";
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.textContent = "👁";
+    btn.textContent = "Show";
     btn.setAttribute("aria-label", "Show password");
     btn.style.cssText = "position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:16px;opacity:.7";
     btn.addEventListener("click", () => {
@@ -155,9 +158,11 @@ const STORE_KEYS = [
    Every page used to download all thirteen of these before showing
    anything — so opening the homepage also pulled down the whole photo
    gallery, every newsletter and every ministry page, none of which the
-   homepage displays. Photos are stored inline as base64, so that was
-   megabytes of transfer standing between a visitor and the first thing
-   they see. That is the pause before the hero photos appear.
+   homepage displays. Photos were stored inline as base64 back then, so
+   that was megabytes of transfer standing between a visitor and the first
+   thing they see — the pause before the hero photos appeared. Photos are
+   separate files now, which removed most of that weight, but splitting the
+   content per page is still worth having and still what this does.
 
    Admin pages still load everything: the editing screens are interlinked
    and a few people using them matters far less than every visitor. */
@@ -249,15 +254,22 @@ function cmsApplyViewOnlyLock(container) {
   banner.className = "notice";
   banner.style.background = "#fdeaea";
   banner.style.borderColor = "#e6a9a9";
-  banner.textContent = "👁 You're logged in with View Only access — you can browse everything and upload/reposition photos, but text and list changes are locked. Ask a Full Admin or Can-Edit admin for changes.";
+  banner.textContent = "You're logged in with View Only access — you can browse everything and upload/reposition photos, but text and list changes are locked. Ask a Full Admin or Can-Edit admin for changes.";
   container.prepend(banner);
 }
 
 const CMS_SCHEMA = {
   global: {
     label: "Site-wide",
-    fields: [],
+    fields: [
+      { id: "helper_title", label: "Help button — heading", type: "text",
+        default: "Need a hand?",
+        hint: "The heading on the little help panel in the bottom-left corner." }
+    ],
     images: [
+      { id: "helper_avatar", label: "Help button — picture",
+        hint: "Optional. Replaces the speech-bubble icon on the help button with a picture of your choosing. Square images work best. Leave empty for the plain icon.",
+        sizable: false, positionable: false },
       { id: "logo", label: "Church Logo", hint: "Shows in the header on every page. Sizes to whatever height you set, keeping its real width/shape — no more squishing into a fixed box.", sizable: true, positionable: false, sizeMin: 32, sizeMax: 90, sizeDefault: 44 }
     ]
   },
@@ -270,7 +282,7 @@ const CMS_SCHEMA = {
       { id: "welcome_title", label: "Welcome Message — heading", type: "text", default: "Welcome! We're so glad you're here." },
       { id: "welcome_body", label: "Welcome Message — body (leave a blank line between paragraphs)", type: "textarea", default: "On behalf of our church family, I'm delighted to welcome you to our website. Whether you're exploring faith, looking for a church community, or simply hoping to learn more about us, you belong here.\n\nOur prayer is that you'll find a place to grow in faith, build meaningful relationships, and experience the hope and love of Jesus. We'd be honoured to meet you, hear your story, and walk alongside you.\n\nPlease explore the site to learn about our services, ministries, and upcoming events. We look forward to welcoming you in person." },
       { id: "welcome_signoff", label: "Welcome Message — sign-off", type: "text", default: "With warmth and blessings," },
-      { id: "welcome_name", label: "Welcome Message — name", type: "text", default: "Pastor Ladd Dunfield" }
+      { id: "welcome_name", label: "Welcome Message — name", type: "text", default: "Our Pastor" }
     ],
     images: []
   },
@@ -278,7 +290,7 @@ const CMS_SCHEMA = {
     label: "About Page",
     fields: [
       { id: "pastor_note", label: "Pastor Welcome Note", type: "textarea",
-        default: "Join Pastor Ladd Dunfield in person on Sunday mornings at 10:30 AM at St. Andrews Baptist Church, on Facebook for weekly Sunday messages at 6:30 PM, and on Tuesdays for Bible study at 7:00 PM." },
+        default: "Join us in person on Sunday mornings at 10:30 AM at St. Andrews Baptist Church, on Facebook for weekly Sunday messages at 6:30 PM, and on Tuesdays for Bible study at 7:00 PM." },
       { id: "history_note", label: "Our History — opening paragraph", type: "textarea",
         default: "Second St. Andrews Baptist Church organized on January 4, 1865. The building — built that year in the \"Carpenter Gothic\" style and nicknamed the \"Wedding Cake Church\" — still stands today, carrying the memory of the generations who built and cared for it." },
       { id: "history_note_more", label: "Our History — rest of the story", type: "textarea",
@@ -336,8 +348,8 @@ const CMS_SCHEMA = {
   giving: {
     label: "Giving Page",
     fields: [
-      { id: "etransfer_note", label: "E-Transfer Instructions", type: "textarea", default: "For e-transfer giving, please contact the church office for current details. We're grateful for your generosity and support of this ministry." },
-      { id: "tax_note", label: "Tax Receipt Note", type: "textarea", default: "Tax receipts are issued for donations of $20 or more. Please include your name and address with your gift so a receipt can be prepared." }
+      { id: "etransfer_note", label: "E-Transfer Instructions", type: "textarea", default: "For your online donations and support, send an Interac e-Transfer to standrewsbaptistfunds@outlook.com." },
+      { id: "tax_note", label: "Tax Receipt Note", type: "textarea", default: "Receipts are issued for donations of $20 or more. Email standrewsbaptistfunds@outlook.com for your tax receipt." }
     ],
     images: []
   }
@@ -368,9 +380,15 @@ async function cmsSavePage(pageKey, data) {
   Object.keys(data).forEach(k => {
     if (before[k] !== data[k]) {
       const rawOld = before[k] ?? null, rawNew = data[k] ?? null;
-      const isImage = (typeof rawOld === "string" && rawOld.startsWith("data:image")) || (typeof rawNew === "string" && rawNew.startsWith("data:image"));
-      const change = { field: k, old: cmsTrim(rawOld), new: cmsTrim(rawNew), revertable: !isImage };
-      if (!isImage) { change.rawOld = rawOld; change.rawNew = rawNew; } // needed to actually revert; skipped for photos to keep the log small
+      // Only the OLD inline kind is unrevertable. Its base64 was far too
+      // big to keep a copy of in the log, so the old value was thrown away
+      // and undo was impossible. A photo is now a 45-character path, and
+      // the file it points at is named after its own contents and never
+      // deleted — so keeping the old path costs nothing and undoing a
+      // photo change works like undoing any other edit.
+      const tooBig = cmsIsInlinePhoto(rawOld) || cmsIsInlinePhoto(rawNew);
+      const change = { field: k, old: cmsTrim(rawOld), new: cmsTrim(rawNew), revertable: !tooBig };
+      if (!tooBig) { change.rawOld = rawOld; change.rawNew = rawNew; } // needed to actually revert
       changes.push(change);
     }
   });
@@ -384,8 +402,11 @@ async function cmsSavePage(pageKey, data) {
 }
 
 /* Reverts every revertable field in a log entry back to its recorded
-   "old" value. Photos can't be auto-reverted (their old data isn't kept
-   in the log, to avoid bloating storage) — those need a manual re-upload. */
+   "old" value — photos included, since a photo is a path now and the file
+   it points at is never deleted. The one exception is a photo that was
+   uploaded before the 2026-11-27 change and is still stored inline: its
+   old value was too large to keep a copy of, so it was not kept, and
+   undoing one of those still means re-uploading by hand. */
 async function cmsRevertLogEntry(entry) {
   const revertData = {};
   let any = false;
@@ -401,7 +422,10 @@ async function cmsRevertLogEntry(entry) {
    instead of going through cmsSavePage. Photo fields are stripped out
    before being kept in the log, same reasoning as above. */
 function cmsStripImages(value) {
-  if (typeof value === "string") return value.startsWith("data:image") ? "(photo — omitted from log to save space)" : value;
+  // Inline base64 is dropped — it is the thing that would bloat the log.
+  // A /uploads/ path is kept: it is short, and keeping it is what makes a
+  // photo change undoable.
+  if (typeof value === "string") return cmsIsInlinePhoto(value) ? "(photo — omitted from log to save space)" : value;
   if (Array.isArray(value)) return value.map(cmsStripImages);
   if (value && typeof value === "object") {
     const out = {};
@@ -462,6 +486,22 @@ function videoEmbedHtml(url, heightPx) {
   return `<iframe width="100%" height="${heightPx || "100%"}" style="${heightPx ? "" : "position:absolute;inset:0;"}border:0" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}" title="Video" allowfullscreen></iframe>`;
 }
 
+/* Shrink a chosen photo, send it to the Pi, and hand back its address.
+
+   This used to return the photo itself, as base64 text, which then got
+   stored inside the page's JSON. Every photo in one file, re-sent whole on
+   every save and re-parsed on every read — that is how the gallery reached
+   about 27MB. Now the photo becomes a real file and only a short path like
+   "/uploads/8f3c….jpg" is stored.
+
+   Nine different places call this and none of them had to change: they all
+   take what comes back and put it in an img src or save it, and a path
+   works there exactly as a data URL did. Anything saved before the change
+   is still a data URL and still displays — safeUrl() allows both.
+
+   The shrink still happens here, in the browser, before anything is sent.
+   On a slow connection at the church that is the difference between an
+   upload that finishes and one that doesn't. */
 function compressImage(file, maxDimension = 1000, quality = 0.75) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -478,11 +518,34 @@ function compressImage(file, maxDimension = 1000, quality = 0.75) {
         const canvas = document.createElement("canvas");
         canvas.width = width; canvas.height = height;
         canvas.getContext("2d").drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/jpeg", quality));
+        // toBlob rather than toDataURL: base64 makes the bytes a third
+        // bigger, and there is no reason to pay that on the way up.
+        canvas.toBlob(blob => {
+          if (!blob) { reject(new Error("Could not process that image.")); return; }
+          uploadPhoto(blob).then(resolve).catch(reject);
+        }, "image/jpeg", quality);
       };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
+  });
+}
+
+/* Send one image to the Pi and return where it ended up. */
+function uploadPhoto(blob) {
+  const form = new FormData();
+  form.append("photo", blob, "photo.jpg");
+  return fetch("/api/upload", {
+    method: "POST",
+    credentials: "same-origin",
+    body: form
+  }).then(async res => {
+    let data = {};
+    try { data = await res.json(); } catch { /* an error page, not JSON */ }
+    if (!res.ok || !data.ok || !data.url) {
+      throw new Error(data.error || `The photo could not be saved (${res.status}).`);
+    }
+    return data.url;
   });
 }
 
@@ -495,7 +558,11 @@ function safeSetItem(key, value) {
     return true;
   } catch (err) {
     console.error("Storage write failed for", key, err);
-    alert("This didn't save — the browser's local storage is full (usually from too many/too-large photos). Try removing a photo or two, or use smaller photos, then try again.");
+    // Photos used to be the thing that filled this up, which is why the
+    // old wording blamed them. They are files on the Pi now and barely
+    // take any room here, so suggesting smaller photos would send someone
+    // off fixing the wrong thing.
+    alert("This didn't save — the browser has run out of room to store it. Close other tabs of this site and try again. If it keeps happening, tell Dante: it should not fill up any more.");
     return false;
   }
 }
@@ -521,7 +588,14 @@ const CMS_LOG_KEY = "sabc_audit_log";
 
 function cmsLogChange(page, changes) {
   if (!changes || !changes.length) return;
-  const log = window.__serverStore[CMS_LOG_KEY] || [];
+  // Anything but an array here used to throw on .unshift below, which meant
+  // the change itself saved but the log entry vanished — and the thrown
+  // error took out whatever was meant to run after it. The server sends
+  // null for a log that doesn't exist yet and an {error} object to anyone
+  // not allowed to read it, so both have to be tolerated, as does a file
+  // that got mangled by a bad restore.
+  const stored = window.__serverStore[CMS_LOG_KEY];
+  const log = Array.isArray(stored) ? stored : [];
   const who = cmsGetCurrentAdmin();
   log.unshift({ ts: new Date().toISOString(), page, changes, by: who ? { name: who.name, email: who.email, access: who.access } : null });
   if (log.length > 500) log.length = 500;
@@ -529,10 +603,28 @@ function cmsLogChange(page, changes) {
   serverStoreSave(CMS_LOG_KEY, log);
 }
 
+/* Is this value a photo? Two shapes, because both exist on the Pi: photos
+   uploaded before the 2026-11-27 change are base64 text sitting inside the
+   content, and everything since is a path to a file. Old ones survive a
+   migration that could not decode them, so this has to keep recognising
+   both for as long as any are left. */
+function cmsIsPhoto(v) {
+  if (typeof v !== "string") return false;
+  return v.startsWith("data:image") || /^\/uploads\/[0-9a-f]{32}\.(jpg|png)$/i.test(v);
+}
+
+/* The old inline kind specifically — the one too big to keep in the log. */
+function cmsIsInlinePhoto(v) {
+  return typeof v === "string" && v.startsWith("data:image");
+}
+
 function cmsTrim(v) {
   if (v === null || v === undefined || v === "") return "(empty)";
   const s = String(v);
-  if (s.startsWith("data:image")) return "(new photo uploaded)";
+  if (cmsIsInlinePhoto(s)) return "(new photo uploaded)";
+  // A stored photo is a path now, and the hash in it means nothing to
+  // anybody reading the log. Say what it is instead.
+  if (cmsIsPhoto(s)) return "(a photo)";
   return s.length > 70 ? s.slice(0, 70) + "…" : s;
 }
 
@@ -555,11 +647,23 @@ function cmsApplyToPage(pageKey) {
   if (!pageKey || !CMS_SCHEMA[pageKey]) return;
   const content = cmsGetPage(pageKey);
 
+  // Which fields are multi-line, so their line breaks can be kept.
+  const multiline = new Set(
+    (CMS_SCHEMA[pageKey].fields || [])
+      .filter(f => f.type === "textarea")
+      .map(f => f.id)
+  );
+
   document.querySelectorAll("[data-field]").forEach(el => {
     const id = el.getAttribute("data-field");
-    if (content[id] !== undefined && content[id] !== null) {
-      el.textContent = content[id];
-    }
+    if (content[id] === undefined || content[id] === null) return;
+    el.textContent = content[id];
+    // Typing a list one-per-line used to come out as one run-on sentence:
+    // textContent keeps the newline characters, but HTML collapses them
+    // into spaces when it draws the page. Marking the element lets CSS
+    // (white-space: pre-line) honour the breaks. Done in CSS rather than
+    // by inserting <br> tags, so no HTML is ever built from stored text.
+    if (multiline.has(id)) el.dataset.multiline = "true";
   });
 
   document.querySelectorAll("[data-image]").forEach(el => {
